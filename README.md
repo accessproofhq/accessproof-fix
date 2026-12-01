@@ -1,5 +1,7 @@
 # AccessProof Fix
 
+[![accessproofhq/accessproof-fix MCP server](https://glama.ai/mcp/servers/accessproofhq/accessproof-fix/badges/score.svg)](https://glama.ai/mcp/servers/accessproofhq/accessproof-fix)
+
 Find the accessibility problems on your site, see the exact element and WCAG rule for each, and get a fix you or
 your coding agent can apply. It runs in your terminal, in GitHub pull requests, and inside Claude Code, Cursor or any
 MCP client.
