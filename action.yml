@@ -1,0 +1,54 @@
+name: AccessProof Fix
+description: Find accessibility problems in pull requests, with the element, the WCAG criterion and a fix for each.
+author: AccessProof
+branding:
+  icon: eye
+  color: green
+
+inputs:
+  urls:
+    description: Pages to scan, one per line or separated by commas. Web addresses, or paths such as /about.html when serve is set.
+    required: false
+    default: ""
+  serve:
+    description: A built site folder to serve and scan, such as dist, out or build. Scans / when urls is empty.
+    required: false
+    default: ""
+  fail-on:
+    description: "Fail the check on problems at or above this impact: critical, serious, moderate, minor or none."
+    required: false
+    default: serious
+  baseline:
+    description: A baseline file made with accessproof-fix baseline. Known problems in it do not fail the check.
+    required: false
+    default: ""
+  comment:
+    description: Comment the report on the pull request, updating the same comment on each run.
+    required: false
+    default: "true"
+  github-token:
+    description: Token used to comment on the pull request. Needs pull-requests write permission.
+    required: false
+    default: ${{ github.token }}
+
+runs:
+  using: composite
+  steps:
+    - name: Install AccessProof Fix
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      run: |
+        npm ci --no-audit --no-fund --loglevel=error
+        npm run build
+        npx playwright install --with-deps chromium
+
+    - name: Scan for accessibility problems
+      shell: bash
+      env:
+        INPUT_URLS: ${{ inputs.urls }}
+        INPUT_SERVE: ${{ inputs.serve }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_BASELINE: ${{ inputs.baseline }}
+        INPUT_COMMENT: ${{ inputs.comment }}
+        INPUT_TOKEN: ${{ inputs.github-token }}
+      run: node "$GITHUB_ACTION_PATH/dist/cli.js" action

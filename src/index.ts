@@ -1,0 +1,12 @@
+export { scan, type ScanOptions } from "./scan.js";
+export { resolveTarget, type Target, type ResolveOptions } from "./targets.js";
+export { serveDirectory } from "./serve.js";
+export { normalizeAxeResults, wcagCriteria, wcagLevel } from "./normalize.js";
+export { fixFor } from "./fixes.js";
+export { MARKER, LIMITS, codeBlock, codeSpan, shouldFail, summarize, toAgentText, toJson, toMarkdown, toText } from "./report.js";
+export { applyBaseline, createBaseline, fingerprint, readBaseline, writeBaseline, type Baseline } from "./baseline.js";
+export { upsertPrComment, type CommentResult } from "./github.js";
+export { runAction, parseFailOn, type ActionDeps } from "./action.js";
+export { createMcpServer, runMcpServer } from "./mcp.js";
+export { VERSION } from "./version.js";
+export * from "./types.js";
